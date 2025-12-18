@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>마이페이지</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style> body { background-color: #F9F9F8; font-family: sans-serif; } </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold" style="color: #134E5E;">🌿 나의 저장소</h2>
+            <a href="/" class="btn btn-outline-secondary rounded-pill">메인으로</a>
+        </div>
+        
+        {% if scraps %}
+            <div class="list-group shadow-sm">
+                {% for scrap in scraps %}
+                <div class="list-group-item list-group-item-action p-4 border-0 border-bottom">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1 fw-bold">
+                            <a href="{{ scrap.link }}" target="_blank" class="text-decoration-none text-dark">
+                                {{ scrap.title | safe }}
+                            </a>
+                        </h5>
+                        <small>
+                            <a href="/delete_scrap/{{ scrap.id }}" class="btn btn-sm btn-outline-danger rounded-pill" onclick="return confirm('정말 삭제하시겠습니까?');">삭제</a>
+                        </small>
+                    </div>
+                    <p class="mb-1 text-secondary mt-2">{{ scrap.desc | safe }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="text-center py-5">
+                <h3 class="text-muted">아직 저장한 아이디어가 없어요.</h3>
+                <a href="/" class="btn btn-success mt-3 rounded-pill" style="background-color: #71B280; border:none;">아이디어 찾으러 가기</a>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
